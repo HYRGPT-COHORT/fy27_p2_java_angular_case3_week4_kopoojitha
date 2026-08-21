@@ -1,0 +1,330 @@
+<div class="page-container">
+
+  <!-- =================================
+       LEFT SIDEBAR
+       ================================= -->
+
+  <aside class="sidebar">
+
+    <div class="profile-section">
+
+      <div class="profile-picture">
+        👩🏻
+      </div>
+
+      <h3>
+        {{ assignee.name }}
+      </h3>
+
+      <p class="email">
+        {{ assignee.email }}
+      </p>
+
+      <div class="issue-count">
+
+        <strong>
+          {{ assignee.issuesAssigned }}
+        </strong>
+
+        <span>
+          Issues Assigned
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <button
+      type="button"
+      class="logout-button"
+      (click)="logout()">
+
+      ↪ Logout
+
+    </button>
+
+  </aside>
+
+
+  <!-- =================================
+       RIGHT CONTENT
+       ================================= -->
+
+  <main class="main-content">
+
+    <!-- HEADER -->
+
+    <header class="top-header">
+
+      <span
+        class="back-link"
+        (click)="goToDashboard()">
+
+        Dashboard / Issue Details
+
+      </span>
+
+      <strong>
+        Issue Tracking System
+      </strong>
+
+    </header>
+
+
+    <!-- =================================
+         ISSUE DETAILS
+         ================================= -->
+
+    <section class="issue-details">
+
+
+      <!-- BREADCRUMB -->
+
+      <p
+        class="breadcrumb"
+        (click)="goToDashboard()">
+
+        Dashboard / Issue Details
+
+      </p>
+
+
+      <!-- ISSUE TITLE -->
+
+      <h1>
+        {{ issue.title }}
+      </h1>
+
+
+      <!-- =================================
+           DESCRIPTION + STATUS
+           ================================= -->
+
+      <div class="description-status-row">
+
+
+        <!-- DESCRIPTION -->
+
+        <div class="description-area">
+
+          <label>
+            Description
+          </label>
+
+          <p>
+            {{ issue.description }}
+          </p>
+
+        </div>
+
+
+        <!-- STATUS -->
+
+        <div class="status-area">
+
+          <label>
+            Status
+          </label>
+
+
+          <select
+            [(ngModel)]="selectedStatus"
+            (change)="statusChanged()">
+
+
+            <option
+              *ngFor="let status of statusOptions"
+              [ngValue]="status.label">
+
+              {{ status.label }}
+
+            </option>
+
+
+          </select>
+
+
+          <!-- OPTIONAL STATUS INFORMATION -->
+
+          <div class="status-info">
+
+            Current:
+            <strong>
+              {{ originalStatus }}
+            </strong>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- =================================
+           DETAILS
+           ================================= -->
+
+      <h3 class="details-heading">
+        Details
+      </h3>
+
+
+      <div class="details-grid">
+
+
+        <!-- LEFT DETAILS -->
+
+        <div class="detail-column">
+
+
+          <div class="detail-row">
+
+            <span class="label">
+              Type
+            </span>
+
+            <strong>
+              {{ issue.type }}
+            </strong>
+
+          </div>
+
+
+          <div class="detail-row">
+
+            <span class="label">
+              Tags
+            </span>
+
+            <span class="tag">
+              {{ issue.tags }}
+            </span>
+
+          </div>
+
+
+          <div class="detail-row">
+
+            <span class="label">
+              Story Points
+            </span>
+
+            <strong>
+              {{ issue.storyPoint }}
+            </strong>
+
+          </div>
+
+        </div>
+
+
+        <!-- RIGHT DETAILS -->
+
+        <div class="detail-column right-details">
+
+
+          <div class="detail-row">
+
+            <span class="label">
+              Sprint
+            </span>
+
+            <strong>
+              {{ issue.sprint }}
+            </strong>
+
+          </div>
+
+
+          <div class="detail-row">
+
+            <span class="label">
+              Priority
+            </span>
+
+            <strong
+              class="priority"
+              [ngClass]="
+                issue.priority.toLowerCase()
+              ">
+
+              {{ issue.priority }}
+
+            </strong>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- =================================
+           SAVE UPDATES
+           ================================= -->
+
+      <div class="button-area">
+
+        <button
+          type="button"
+          class="save-button"
+          [disabled]="
+            !isStatusChanged ||
+            isSaving
+          "
+          (click)="saveUpdates()">
+
+
+          <span *ngIf="!isSaving">
+
+            Save Updates
+
+          </span>
+
+
+          <span *ngIf="isSaving">
+
+            SAVING...
+
+          </span>
+
+        </button>
+
+      </div>
+
+
+      <!-- =================================
+           SUCCESS
+           ================================= -->
+
+      <div
+        class="success-message"
+        role="status"
+        aria-live="polite"
+        *ngIf="successMessage">
+
+        {{ successMessage }}
+
+      </div>
+
+
+      <!-- =================================
+           ERROR
+           ================================= -->
+
+      <div
+        class="error-message"
+        role="alert"
+        aria-live="assertive"
+        *ngIf="errorMessage">
+
+        {{ errorMessage }}
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>

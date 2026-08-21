@@ -1,0 +1,54 @@
+<div class="page-container">
+  <div class="signup-card">
+    <h1>Issue Tracking System</h1>
+    <h2>Create account</h2>
+
+    <form [formGroup]="signupForm" (ngSubmit)="signup()" novalidate>
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input id="name" type="text" formControlName="name" placeholder="Enter your name" />
+        <div class="error" *ngIf="name.touched && name.invalid">Name is required.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" placeholder="Enter email" />
+        <div class="error" *ngIf="email.touched && email.errors?.['required']">Email is required.</div>
+        <div class="error" *ngIf="email.touched && email.errors?.['email']">Enter a valid email.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" type="password" formControlName="password" placeholder="Enter password" />
+        <div class="error" *ngIf="password.touched && password.errors?.['required']">Password is required.</div>
+        <div class="error" *ngIf="password.touched && (password.errors?.['minlength'] || password.errors?.['pattern'])">
+          Use 8+ characters with uppercase, lowercase, number, and special character.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="profileImage">Profile image URL</label>
+        <input id="profileImage" type="url" formControlName="profileImage" placeholder="https://example.com/profile.jpg" />
+        <div class="error" *ngIf="profileImage.touched && profileImage.errors?.['required']">Profile image is required.</div>
+        <div class="error" *ngIf="profileImage.touched && profileImage.errors?.['pattern']">Enter a valid HTTP or HTTPS image URL.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="role">Role</label>
+        <select id="role" formControlName="role">
+          <option value="">Select Role</option>
+          <option value="PROJECT_OWNER">Project Owner</option>
+          <option value="ASSIGNEE">Assignee</option>
+        </select>
+        <div class="error" *ngIf="role.touched && role.invalid">Role is required.</div>
+      </div>
+
+      <button type="submit" [disabled]="signupForm.invalid || isSubmitting">
+        {{ isSubmitting ? 'Creating account...' : 'Signup' }}
+      </button>
+      <div class="error server-error" *ngIf="serverError">{{ serverError }}</div>
+
+      <p class="login-text">Already have an account? <a routerLink="/login">Login</a></p>
+    </form>
+  </div>
+</div>

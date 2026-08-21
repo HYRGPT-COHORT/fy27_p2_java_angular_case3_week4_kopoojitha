@@ -1,0 +1,576 @@
+<div class="page-layout">
+
+  <!-- SIDEBAR -->
+
+  <aside class="sidebar">
+
+    <div class="profile">
+
+      <div class="profile-image">
+        👨🏻‍💼
+      </div>
+
+      <h3>
+        {{ owner.name }}
+      </h3>
+
+      <p>
+        {{ owner.email }}
+      </p>
+
+      <div class="counts">
+
+        <div>
+          <strong>
+            {{ owner.projectsCreated }}
+          </strong>
+
+          <span>
+            Projects<br>
+            Created
+          </span>
+        </div>
+
+        <div>
+          <strong>
+            {{ owner.issuesCreated }}
+          </strong>
+
+          <span>
+            Issues<br>
+            Created
+          </span>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <nav>
+
+      <button
+        type="button"
+        class="nav-item"
+        (click)="goToDashboard()">
+
+        🏠 Project Dashboard
+
+      </button>
+
+      <button
+        type="button"
+        class="nav-item"
+        (click)="goToCreateProject()">
+
+        ▣ Create Project
+
+      </button>
+
+      <button
+        type="button"
+        class="nav-item active">
+
+        ✚ Create Issue
+
+      </button>
+
+    </nav>
+
+
+    <button
+      type="button"
+      class="logout"
+      (click)="logout()">
+
+      ↪ Logout
+
+    </button>
+
+  </aside>
+
+
+  <!-- MAIN AREA -->
+
+  <main class="main-content">
+
+    <header class="top-header">
+
+      <div></div>
+
+      <strong>
+        Deloitte Engineering
+      </strong>
+
+    </header>
+
+
+    <section class="form-section">
+
+      <h2>
+        Create Issue
+      </h2>
+
+
+      <form
+        [formGroup]="createIssueForm"
+        (ngSubmit)="createIssue()">
+
+
+        <!-- ROW 1 -->
+
+        <div class="form-row">
+
+          <div class="form-group">
+
+            <label>
+              Summary *
+            </label>
+
+            <input
+              type="text"
+              formControlName="summary"
+              placeholder="Enter summary">
+
+            <small
+              class="error"
+              *ngIf="
+                summary?.touched &&
+                summary?.errors?.['required']
+              ">
+
+              Summary is required.
+
+            </small>
+
+            <small
+              class="error"
+              *ngIf="
+                summary?.touched &&
+                summary?.errors?.['minlength']
+              ">
+
+              Minimum 5 characters required.
+
+            </small>
+
+            <small
+              class="error"
+              *ngIf="
+                summary?.touched &&
+                summary?.errors?.['maxlength']
+              ">
+
+              Maximum 100 characters allowed.
+
+            </small>
+
+            <small
+              class="error"
+              *ngIf="
+                summary?.touched &&
+                summary?.errors?.['pattern']
+              ">
+
+              Special characters are not allowed.
+
+            </small>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label>
+              Type *
+            </label>
+
+            <select
+              formControlName="type">
+
+              <option value="">
+                Select type
+              </option>
+
+              <option
+                *ngFor="let item of issueTypes"
+                [value]="item">
+
+                {{ item }}
+
+              </option>
+
+            </select>
+
+            <small
+              class="error"
+              *ngIf="
+                type?.touched &&
+                type?.invalid
+              ">
+
+              Type is required.
+
+            </small>
+
+          </div>
+
+        </div>
+
+
+        <!-- ROW 2 -->
+
+        <div class="form-row">
+
+          <div class="form-group">
+
+            <label>
+              Project *
+            </label>
+
+            <select
+              formControlName="project">
+
+              <option value="">
+                Select project
+              </option>
+
+              <option
+                *ngFor="let item of projects"
+                [value]="item">
+
+                {{ item }}
+
+              </option>
+
+            </select>
+
+            <small
+              class="error"
+              *ngIf="
+                project?.touched &&
+                project?.invalid
+              ">
+
+              Project is required.
+
+            </small>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label>
+              Priority *
+            </label>
+
+            <select
+              formControlName="priority">
+
+              <option value="">
+                Select priority
+              </option>
+
+              <option
+                *ngFor="let item of priorities"
+                [value]="item">
+
+                {{ item }}
+
+              </option>
+
+            </select>
+
+            <small
+              class="error"
+              *ngIf="
+                priority?.touched &&
+                priority?.invalid
+              ">
+
+              Priority is required.
+
+            </small>
+
+          </div>
+
+        </div>
+
+
+        <!-- DESCRIPTION -->
+
+        <div class="form-row">
+
+          <div class="form-group description-box">
+
+            <label>
+              Description *
+            </label>
+
+            <textarea
+              rows="4"
+              formControlName="description"
+              placeholder="Enter description">
+            </textarea>
+
+            <small
+              class="error"
+              *ngIf="description?.touched && description?.errors?.['required']">
+
+              Description is required.
+
+            </small>
+
+            <small
+              class="error"
+              *ngIf="
+                description?.touched &&
+                description?.errors?.['maxlength']
+              ">
+
+              Maximum 500 characters allowed.
+
+            </small>
+
+          </div>
+
+        </div>
+
+
+        <!-- ROW 4 -->
+
+        <div class="form-row">
+
+          <div class="form-group">
+
+            <label>
+              Assignee *
+            </label>
+
+            <select
+              formControlName="assignee">
+
+              <option value="">
+                Select assignee
+              </option>
+
+              <option
+                *ngFor="let item of assignees"
+                [value]="item">
+
+                {{ item }}
+
+              </option>
+
+            </select>
+
+            <small
+              class="error"
+              *ngIf="
+                assignee?.touched &&
+                assignee?.invalid
+              ">
+
+              Assignee is required.
+
+            </small>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label>
+              Tags
+            </label>
+
+            <input
+              type="text"
+              formControlName="tags"
+              placeholder="Delivery Feature">
+
+            <small
+              class="error"
+              *ngIf="
+                tags?.touched &&
+                tags?.errors?.['maxlength']
+              ">
+
+              Maximum 100 characters allowed.
+
+            </small>
+
+          </div>
+
+        </div>
+
+
+        <!-- ROW 5 -->
+
+        <div class="form-row">
+
+          <div class="form-group">
+
+            <label>
+              Sprint *
+            </label>
+
+            <input
+              type="number"
+              min="1"
+              formControlName="sprint"
+              placeholder="Enter sprint">
+
+            <small
+              class="error"
+              *ngIf="
+                sprint?.touched &&
+                sprint?.invalid
+              ">
+
+              Sprint must be a positive integer.
+
+            </small>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label>
+              Story Point *
+            </label>
+
+            <input
+              type="number"
+              min="2"
+              formControlName="storyPoint"
+              placeholder="Enter story point">
+
+            <small
+              class="error"
+              *ngIf="
+                storyPoint?.touched &&
+                storyPoint?.errors?.['required']
+              ">
+
+              Story Point is required.
+
+            </small>
+
+            <small
+              class="error"
+              *ngIf="
+                storyPoint?.touched &&
+                storyPoint?.errors?.['notPrime']
+              ">
+
+              Story Point must be a prime number
+              such as 2, 3, 5, 7 or 11.
+
+            </small>
+
+          </div>
+
+        </div>
+
+
+        <!-- STATUS -->
+
+        <div class="form-row">
+
+          <div class="form-group">
+
+            <label>
+              Status *
+            </label>
+
+            <select
+              formControlName="status">
+
+              <option value="">
+                Select status
+              </option>
+
+              <option
+                *ngFor="let item of statuses"
+                [value]="item">
+
+                {{ item }}
+
+              </option>
+
+            </select>
+
+            <small
+              class="error"
+              *ngIf="
+                status?.touched &&
+                status?.invalid
+              ">
+
+              Status is required.
+
+            </small>
+
+          </div>
+
+        </div>
+
+
+        <p
+          class="success"
+          *ngIf="successMessage">
+
+          {{ successMessage }}
+
+        </p>
+
+        <p
+          class="server-error"
+          *ngIf="serverError">
+
+          {{ serverError }}
+
+        </p>
+
+
+        <div class="buttons">
+
+          <button
+            type="submit"
+            class="create-btn"
+            [disabled]="
+              createIssueForm.invalid ||
+              isSubmitting
+            ">
+
+            {{
+              isSubmitting
+                ? 'CREATING...'
+                : 'CREATE'
+            }}
+
+          </button>
+
+
+          <button
+            type="button"
+            class="reset-btn"
+            [disabled]="isSubmitting"
+            (click)="resetForm()">
+
+            RESET
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+  </main>
+
+</div>

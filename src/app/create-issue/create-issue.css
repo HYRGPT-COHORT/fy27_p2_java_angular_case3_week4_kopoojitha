@@ -1,0 +1,222 @@
+* {
+  box-sizing: border-box;
+}
+
+.page-layout {
+  display: flex;
+  min-height: 100vh;
+  font-family: Bahnschrift, "Trebuchet MS", sans-serif;
+  background: white;
+}
+
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 220px;
+  min-height: 100vh;
+  background: #17272f;
+  color: white;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.profile {
+  text-align: center;
+  padding: 25px 15px;
+}
+
+.profile-image {
+  width: 70px;
+  height: 70px;
+  margin: auto;
+  border-radius: 50%;
+  background: #284751;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 38px;
+}
+
+.profile h3 {
+  margin: 10px 0 4px;
+}
+
+.profile p {
+  color: #d5ae46;
+  font-size: 10px;
+}
+
+.counts {
+  margin-top: 20px;
+  display: flex;
+}
+
+.counts div {
+  width: 50%;
+}
+
+.counts div:first-child {
+  border-right: 1px solid #526068;
+}
+
+.counts strong {
+  display: block;
+  font-size: 20px;
+}
+
+.counts span {
+  font-size: 9px;
+  color: #bdc6ca;
+}
+
+nav {
+  margin-top: 10px;
+}
+
+.nav-item {
+  display: block;
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #dedede;
+  text-align: left;
+  padding: 13px 16px;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background: #223841;
+  color: #e6a91d;
+}
+
+.logout {
+  position: absolute;
+  bottom: 18px;
+  left: 14px;
+  background: transparent;
+  border: 1px solid #6c787e;
+  color: white;
+  padding: 7px 12px;
+}
+
+
+/* MAIN */
+
+.main-content {
+  flex: 1;
+}
+
+.top-header {
+  height: 48px;
+  background: #e4a711;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 22px;
+}
+
+.top-header strong {
+  font-size: 13px;
+}
+
+
+/* FORM */
+
+.form-section {
+  padding: 22px;
+}
+
+.form-section h2 {
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.form-row {
+  display: flex;
+  gap: 75px;
+  margin-bottom: 18px;
+}
+
+.form-group {
+  width: 47%;
+}
+
+.description-box {
+  width: 47%;
+}
+
+label {
+  display: block;
+  font-size: 10px;
+  margin-bottom: 5px;
+  color: #555;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid #dedede;
+  padding: 8px;
+  font-size: 11px;
+  outline: none;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #dfa51b;
+}
+
+.error {
+  display: block;
+  color: #dc3545;
+  margin-top: 4px;
+  font-size: 9px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.create-btn {
+  background: #dda214;
+  color: white;
+  border: none;
+  padding: 7px 14px;
+}
+
+.reset-btn {
+  border: 1px solid #ddd;
+  background: #eee;
+  padding: 7px 14px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.success {
+  color: green;
+  text-align: center;
+}
+
+.server-error {
+  color: red;
+  text-align: center;
+}

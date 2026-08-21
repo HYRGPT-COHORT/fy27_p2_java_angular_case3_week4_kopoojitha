@@ -1,0 +1,171 @@
+* {
+  box-sizing: border-box;
+}
+
+.page {
+  display: flex;
+  min-height: 100vh;
+  font-family: Bahnschrift, "Trebuchet MS", sans-serif;
+}
+
+.sidebar {
+  width: 220px;
+  min-height: 100vh;
+  position: relative;
+  background: #17272f;
+  color: white;
+}
+
+.profile {
+  text-align: center;
+  padding: 25px 15px;
+}
+
+.avatar {
+  width: 70px;
+  height: 70px;
+  margin: auto;
+  border-radius: 50%;
+  background: #31505a;
+  font-size: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile h3 {
+  margin-bottom: 3px;
+}
+
+.profile p {
+  font-size: 10px;
+  color: #e2b741;
+}
+
+.stats {
+  display: flex;
+  margin-top: 20px;
+}
+
+.stats div {
+  width: 50%;
+}
+
+.stats b,
+.stats small {
+  display: block;
+}
+
+.stats small {
+  color: #bbc3c7;
+  margin-top: 5px;
+}
+
+.sidebar > button {
+  display: block;
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #e1e1e1;
+  padding: 13px 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sidebar > button:hover {
+  color: #e4a619;
+  background: #223841;
+}
+
+.sidebar .logout {
+  position: absolute;
+  width: auto;
+  left: 14px;
+  bottom: 18px;
+  border: 1px solid #67757b;
+}
+
+.content {
+  flex: 1;
+}
+
+.header {
+  height: 48px;
+  padding: 0 20px;
+  background: #e1a410;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.details {
+  position: relative;
+  padding: 25px;
+}
+
+.breadcrumb {
+  font-size: 10px;
+  color: #999;
+  margin-bottom: 16px;
+}
+
+.details h1 {
+  color: #e0a51c;
+  font-size: 22px;
+}
+
+.description-title {
+  margin-top: 25px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.description {
+  font-size: 11px;
+  color: #666;
+}
+
+.edit-button {
+  position: absolute;
+  right: 28%;
+  top: 120px;
+
+  padding: 7px 13px;
+
+  color: white;
+  background: #222;
+
+  border: none;
+  border-radius: 3px;
+}
+
+.details h3 {
+  margin-top: 28px;
+  font-size: 13px;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  margin-top: 15px;
+}
+
+.details-grid p {
+  font-size: 10px;
+  margin: 12px 0;
+}
+
+.tag {
+  display: inline-block;
+  padding: 3px 8px;
+  margin-left: 5px;
+
+  background: #28a745;
+  color: white;
+
+  border-radius: 10px;
+}

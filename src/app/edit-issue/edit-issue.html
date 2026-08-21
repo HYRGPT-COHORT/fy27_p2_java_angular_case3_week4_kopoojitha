@@ -1,0 +1,366 @@
+<div class="page">
+
+  <aside class="sidebar">
+
+    <div class="profile">
+
+      <div class="avatar">
+        👨🏻‍💼
+      </div>
+
+      <h3>
+        {{ owner.name }}
+      </h3>
+
+      <p>
+        {{ owner.email }}
+      </p>
+
+
+      <div class="stats">
+
+        <div>
+          <b>{{ owner.projectsCreated }}</b>
+          <small>
+            Projects<br>Created
+          </small>
+        </div>
+
+        <div>
+          <b>{{ owner.issuesCreated }}</b>
+          <small>
+            Issues<br>Created
+          </small>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <button (click)="dashboard()">
+      🏠 Project Dashboard
+    </button>
+
+    <button (click)="createProject()">
+      ▣ Create Project
+    </button>
+
+    <button (click)="createIssue()">
+      ✚ Create Issue
+    </button>
+
+
+    <button
+      class="logout"
+      (click)="logout()">
+
+      ↪ Logout
+
+    </button>
+
+  </aside>
+
+
+  <main class="main">
+
+    <header class="top-header">
+
+      <span></span>
+
+      <strong>
+        Deloitte Engineering
+      </strong>
+
+    </header>
+
+
+    <section class="edit-area">
+
+      <h2>
+        Edit Issue
+      </h2>
+
+
+      <form
+        [formGroup]="issueForm"
+        (ngSubmit)="updateIssue()">
+
+
+        <div class="row">
+
+          <div class="field">
+
+            <label>
+              Summary
+            </label>
+
+            <input
+              formControlName="summary">
+
+            <small
+              *ngIf="
+                issueForm.get('summary')?.touched &&
+                issueForm.get('summary')?.invalid
+              ">
+
+              Summary must contain
+              5 to 100 characters.
+
+            </small>
+
+          </div>
+
+
+          <div class="field">
+
+            <label>
+              Type
+            </label>
+
+            <select
+              formControlName="type">
+
+              <option
+                *ngFor="let item of types"
+                [value]="item">
+
+                {{ item }}
+
+              </option>
+
+            </select>
+
+          </div>
+
+        </div>
+
+
+        <div class="row">
+
+          <div class="field">
+
+            <label>
+              Project
+            </label>
+
+            <select
+              formControlName="project">
+
+              <option
+                *ngFor="let item of projects"
+                [value]="item">
+
+                {{ item }}
+
+              </option>
+
+            </select>
+
+          </div>
+
+
+          <div class="field">
+
+            <label>
+              Priority
+            </label>
+
+            <select
+              formControlName="priority">
+
+              <option
+                *ngFor="let item of priorities"
+                [value]="item">
+
+                {{ item }}
+
+              </option>
+
+            </select>
+
+          </div>
+
+        </div>
+
+
+        <div class="row">
+
+          <div class="field description">
+
+            <label>
+              Description
+            </label>
+
+            <textarea
+              rows="4"
+              formControlName="description">
+            </textarea>
+
+            <small
+              *ngIf="
+                issueForm.get('description')?.touched &&
+                issueForm.get('description')?.invalid
+              ">
+
+              Description must contain
+              10 to 500 characters.
+
+            </small>
+
+          </div>
+
+        </div>
+
+
+        <div class="row">
+
+          <div class="field">
+
+            <label>
+              Assignee
+            </label>
+
+            <select
+              formControlName="assignee">
+
+              <option
+                *ngFor="let item of assignees"
+                [value]="item">
+
+                {{ item }}
+
+              </option>
+
+            </select>
+
+          </div>
+
+
+          <div class="field">
+
+            <label>
+              Tags
+            </label>
+
+            <input
+              formControlName="tags">
+
+          </div>
+
+        </div>
+
+
+        <div class="row">
+
+          <div class="field">
+
+            <label>
+              Sprint
+            </label>
+
+            <input
+              type="number"
+              formControlName="sprint">
+
+            <small
+              *ngIf="
+                issueForm.get('sprint')?.touched &&
+                issueForm.get('sprint')?.invalid
+              ">
+
+              Enter a positive integer.
+
+            </small>
+
+          </div>
+
+
+          <div class="field">
+
+            <label>
+              Story Point
+            </label>
+
+            <input
+              type="number"
+              formControlName="storyPoint">
+
+            <small
+              *ngIf="
+                issueForm.get('storyPoint')?.touched &&
+                issueForm.get('storyPoint')?.invalid
+              ">
+
+              Enter a positive integer.
+
+            </small>
+
+          </div>
+
+        </div>
+
+
+        <div class="row">
+
+          <div class="field">
+
+            <label>
+              Status
+            </label>
+
+            <select
+              formControlName="status">
+
+              <option
+                *ngFor="let item of statuses"
+                [value]="item">
+
+                {{ item }}
+
+              </option>
+
+            </select>
+
+          </div>
+
+        </div>
+
+
+        <div class="actions">
+
+          <button
+            type="submit"
+            class="edit-btn"
+            [disabled]="
+              issueForm.invalid ||
+              isSubmitting
+            ">
+
+            {{
+              isSubmitting
+                ? 'UPDATING...'
+                : 'EDIT'
+            }}
+
+          </button>
+
+
+          <button
+            type="button"
+            class="reset-btn"
+            (click)="resetForm()">
+
+            RESET
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+  </main>
+
+</div>

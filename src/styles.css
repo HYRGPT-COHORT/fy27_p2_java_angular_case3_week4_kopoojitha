@@ -1,0 +1,42 @@
+:root {
+  --ink: #17272f;
+  --ink-soft: #284751;
+  --gold: #dfa419;
+  --coral: #c87b73;
+  --paper: #ffffff;
+  --canvas: #f3f5f4;
+  --danger: #c9363e;
+  color-scheme: light;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  font-family: Bahnschrift, "Trebuchet MS", sans-serif;
+  background-color: var(--canvas);
+  color: var(--ink);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(223, 164, 25, 0.35);
+  outline-offset: 2px;
+}

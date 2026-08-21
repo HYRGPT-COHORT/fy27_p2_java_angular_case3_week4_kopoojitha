@@ -1,0 +1,730 @@
+<div class="dashboard-container">
+
+  <!-- =========================
+       LEFT SIDEBAR
+       ========================= -->
+
+  <aside class="sidebar">
+
+    <!-- PROFILE -->
+
+    <div class="profile-section">
+
+      <div class="profile-picture">
+        <img [src]="owner.profileImage" [alt]="owner.name" />
+      </div>
+
+      <h3>
+        {{ owner.name }}
+      </h3>
+
+      <p class="email">
+        {{ owner.email }}
+      </p>
+
+
+      <!-- COUNTS -->
+
+      <div class="owner-counts">
+
+        <div class="count-box">
+
+          <strong>
+            {{ owner.projectsCreated }}
+          </strong>
+
+          <span>
+            Projects
+            <br>
+            Created
+          </span>
+
+        </div>
+
+
+        <div class="count-box">
+
+          <strong>
+            {{ owner.issuesCreated }}
+          </strong>
+
+          <span>
+            Issues
+            <br>
+            Created
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- =========================
+         MENU
+         ========================= -->
+
+    <div class="sidebar-menu">
+
+      <button
+        type="button"
+        class="menu-item active"
+        (click)="goToDashboard()">
+
+        <span>
+          🏠
+        </span>
+
+        Project Dashboard
+
+      </button>
+
+
+      <button
+        type="button"
+        class="menu-item"
+        (click)="createProject()">
+
+        <span>
+          ▣
+        </span>
+
+        Create Project
+
+      </button>
+
+
+      <button
+        type="button"
+        class="menu-item"
+        (click)="createIssue()">
+
+        <span>
+          ✚
+        </span>
+
+        Create Issue
+
+      </button>
+
+    </div>
+
+
+    <!-- LOGOUT -->
+
+    <button
+      type="button"
+      class="logout"
+      (click)="logout()">
+
+      ↪ Logout
+
+    </button>
+
+  </aside>
+
+
+  <!-- =========================
+       RIGHT MAIN AREA
+       ========================= -->
+
+  <main class="main-area">
+
+
+    <!-- =========================
+         HEADER
+         ========================= -->
+
+    <div class="top-header">
+
+      <input
+        type="text"
+        class="search-box"
+        [(ngModel)]="searchText"
+        placeholder="Search issue by summary or description"
+      />
+
+
+      <div class="system-name">
+
+        Issue Tracking System
+
+      </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         NO PROJECT SCREEN
+         ========================= -->
+
+    <div
+      class="no-project-screen"
+      *ngIf="projects.length === 0">
+
+      <h2>
+        No Projects Available!
+      </h2>
+
+
+      <a
+        class="create-project-link"
+        (click)="createProject()">
+
+        Create Project
+
+      </a>
+
+    </div>
+
+
+
+    <!-- =========================
+         PROJECT DASHBOARD
+         ========================= -->
+
+    <section
+      class="dashboard-content"
+      *ngIf="projects.length > 0">
+
+
+      <h2 class="dashboard-heading">
+
+        PROJECT DASHBOARD
+
+      </h2>
+
+
+
+      <!-- =========================
+           PROJECT INFORMATION
+           ========================= -->
+
+      <div class="project-info-row">
+
+
+        <!-- PROJECT -->
+
+        <div class="project-field">
+
+          <label>
+            Project Name
+          </label>
+
+
+          <select
+            [(ngModel)]="selectedProjectId"
+            (change)="projectChanged()">
+
+
+            <option
+              *ngFor="let project of projects"
+              [ngValue]="project.id">
+
+              {{ project.name }}
+
+            </option>
+
+          </select>
+
+        </div>
+
+
+
+        <!-- PROJECT OWNER -->
+
+        <div class="project-owner">
+
+          <label>
+            Project Owner Name
+          </label>
+
+
+          <strong>
+
+            {{ selectedProject?.ownerName }}
+
+          </strong>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- =========================
+           PROJECT DATES
+           ========================= -->
+
+      <div class="dates">
+
+        <strong>
+          Start Date:
+        </strong>
+
+        {{ selectedProject?.startDate }}
+
+
+        <span>
+          |
+        </span>
+
+
+        <strong>
+          End Date:
+        </strong>
+
+        {{ selectedProject?.endDate }}
+
+      </div>
+
+
+
+      <!-- =========================
+           FILTERS
+           ========================= -->
+
+      <div class="filters-row">
+
+
+        <!-- ASSIGNEE FILTER -->
+
+        <div class="filter-box">
+
+          <label>
+            Filter by Assignee
+          </label>
+
+
+          <select
+            [(ngModel)]="selectedAssignee">
+
+
+            <option value="All">
+              All
+            </option>
+
+
+            <option
+              *ngFor="let assignee of assignees"
+              [value]="assignee">
+
+              {{ assignee }}
+
+            </option>
+
+          </select>
+
+        </div>
+
+
+
+        <!-- PRIORITY FILTER -->
+
+        <div class="filter-box">
+
+          <label>
+            Filter by Priority
+          </label>
+
+
+          <select
+            [(ngModel)]="selectedPriority">
+
+
+            <option value="All">
+              All
+            </option>
+
+
+            <option value="Low">
+              Low
+            </option>
+
+
+            <option value="Medium">
+              Medium
+            </option>
+
+
+            <option value="High">
+              High
+            </option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- =========================
+           NO ISSUES
+           ========================= -->
+
+      <div
+        class="no-issues"
+        *ngIf="selectedProject?.issues?.length === 0">
+
+        No Issues Available for this project.
+
+      </div>
+
+
+
+      <!-- =========================
+           ISSUE BOARD
+           ========================= -->
+
+      <div
+        class="issue-board"
+        *ngIf="selectedProject?.issues?.length">
+
+
+
+        <!-- =========================
+             TO DO
+             ========================= -->
+
+        <div class="issue-column todo">
+
+
+          <div class="column-header">
+
+            <span>
+              ▣ TO DO
+            </span>
+
+
+            <span class="badge red">
+
+              {{ getIssues('TO-DO').length }}
+
+            </span>
+
+          </div>
+
+
+
+          <!-- CLICKABLE ISSUE CARD -->
+
+          <div
+            class="issue-card"
+            *ngFor="let issue of getIssues('TO-DO')"
+            (click)="viewIssue(issue.id)">
+
+
+            <span class="issue-id">
+
+              #{{ issue.id }}
+
+            </span>
+
+
+            <span class="issue-date">
+
+              {{ issue.creationDate }}
+
+            </span>
+
+
+            <h3>
+
+              {{ issue.title }}
+
+            </h3>
+
+
+            <p>
+
+              {{ issue.description }}
+
+            </p>
+
+
+            <div class="card-footer">
+
+
+              <span class="assignee-label">
+
+                <img [src]="issue.assigneeImage" alt="" /> {{ issue.assignee }}
+
+              </span>
+
+
+              <span
+                class="priority"
+                [ngClass]="issue.priority.toLowerCase()">
+
+                {{ issue.priority }}
+
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- =========================
+             DEVELOPMENT
+             ========================= -->
+
+        <div class="issue-column development">
+
+
+          <div class="column-header">
+
+            <span>
+              ⚙ DEVELOPMENT
+            </span>
+
+
+            <span class="badge orange">
+
+              {{ getIssues('DEVELOPMENT').length }}
+
+            </span>
+
+          </div>
+
+
+
+          <div
+            class="issue-card"
+            *ngFor="let issue of getIssues('DEVELOPMENT')"
+            (click)="viewIssue(issue.id)">
+
+
+            <span class="issue-id">
+
+              #{{ issue.id }}
+
+            </span>
+
+
+            <span class="issue-date">
+
+              {{ issue.creationDate }}
+
+            </span>
+
+
+            <h3>
+
+              {{ issue.title }}
+
+            </h3>
+
+
+            <p>
+
+              {{ issue.description }}
+
+            </p>
+
+
+            <div class="card-footer">
+
+
+              <span class="assignee-label">
+
+                <img [src]="issue.assigneeImage" alt="" /> {{ issue.assignee }}
+
+              </span>
+
+
+              <span
+                class="priority"
+                [ngClass]="issue.priority.toLowerCase()">
+
+                {{ issue.priority }}
+
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- =========================
+             TESTING
+             ========================= -->
+
+        <div class="issue-column testing">
+
+
+          <div class="column-header">
+
+            <span>
+              ⧖ TESTING
+            </span>
+
+
+            <span class="badge blue">
+
+              {{ getIssues('TESTING').length }}
+
+            </span>
+
+          </div>
+
+
+
+          <div
+            class="issue-card"
+            *ngFor="let issue of getIssues('TESTING')"
+            (click)="viewIssue(issue.id)">
+
+
+            <span class="issue-id">
+
+              #{{ issue.id }}
+
+            </span>
+
+
+            <span class="issue-date">
+
+              {{ issue.creationDate }}
+
+            </span>
+
+
+            <h3>
+
+              {{ issue.title }}
+
+            </h3>
+
+
+            <p>
+
+              {{ issue.description }}
+
+            </p>
+
+
+            <div class="card-footer">
+
+
+              <span class="assignee-label">
+
+                <img [src]="issue.assigneeImage" alt="" /> {{ issue.assignee }}
+
+              </span>
+
+
+              <span
+                class="priority"
+                [ngClass]="issue.priority.toLowerCase()">
+
+                {{ issue.priority }}
+
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- =========================
+             COMPLETED
+             ========================= -->
+
+        <div class="issue-column completed">
+
+
+          <div class="column-header">
+
+            <span>
+              ✓ COMPLETED
+            </span>
+
+
+            <span class="badge green">
+
+              {{ getIssues('COMPLETED').length }}
+
+            </span>
+
+          </div>
+
+
+
+          <div
+            class="issue-card"
+            *ngFor="let issue of getIssues('COMPLETED')"
+            (click)="viewIssue(issue.id)">
+
+
+            <span class="issue-id">
+
+              #{{ issue.id }}
+
+            </span>
+
+
+            <span class="issue-date">
+
+              {{ issue.creationDate }}
+
+            </span>
+
+
+            <h3>
+
+              {{ issue.title }}
+
+            </h3>
+
+
+            <p>
+
+              {{ issue.description }}
+
+            </p>
+
+
+            <div class="card-footer">
+
+
+              <span class="assignee-label">
+
+                <img [src]="issue.assigneeImage" alt="" /> {{ issue.assignee }}
+
+              </span>
+
+
+              <span
+                class="priority"
+                [ngClass]="issue.priority.toLowerCase()">
+
+                {{ issue.priority }}
+
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>

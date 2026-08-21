@@ -1,0 +1,265 @@
+<div class="page-container">
+
+  <div class="login-card">
+
+
+    <!-- =========================
+         TITLE
+         ========================= -->
+
+    <h1>
+      Issue Tracking System
+    </h1>
+
+
+    <h2>
+      Login
+    </h2>
+
+
+
+    <!-- =========================
+         LOGIN FORM
+         ========================= -->
+
+    <form
+      #loginForm="ngForm"
+      (ngSubmit)="login(loginForm)"
+      novalidate
+    >
+
+
+      <!-- =========================
+           EMAIL
+           ========================= -->
+
+      <div class="form-group">
+
+        <label>
+          Email Address
+        </label>
+
+
+        <input
+          type="email"
+
+          name="email"
+
+          [(ngModel)]="email"
+
+          #emailField="ngModel"
+
+          placeholder="Enter email address"
+
+          required
+
+          email
+        />
+
+
+        <!-- EMAIL REQUIRED -->
+
+        <div
+          class="error"
+          *ngIf="
+            emailField.touched &&
+            emailField.errors?.['required']
+          "
+        >
+
+          Email is required.
+
+        </div>
+
+
+        <!-- INVALID EMAIL -->
+
+        <div
+          class="error"
+          *ngIf="
+            emailField.touched &&
+            emailField.errors?.['email']
+          "
+        >
+
+          Please enter a valid email address.
+
+        </div>
+
+      </div>
+
+
+
+      <!-- =========================
+           PASSWORD
+           ========================= -->
+
+      <div class="form-group">
+
+        <label>
+          Password
+        </label>
+
+
+        <input
+          type="password"
+
+          name="password"
+
+          [(ngModel)]="password"
+
+          #passwordField="ngModel"
+
+          placeholder="Enter password"
+
+          required
+
+          minlength="8"
+
+          pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$"
+        />
+
+
+        <!-- PASSWORD REQUIRED -->
+
+        <div
+          class="error"
+          *ngIf="
+            passwordField.touched &&
+            passwordField.errors?.['required']
+          "
+        >
+
+          Password is required.
+
+        </div>
+
+
+        <!-- PASSWORD LENGTH -->
+
+        <div
+          class="error"
+          *ngIf="
+            passwordField.touched &&
+            passwordField.errors?.['minlength']
+          "
+        >
+
+          Password must contain at least
+          8 characters.
+
+        </div>
+
+        <div
+          class="error"
+          *ngIf="passwordField.touched && passwordField.errors?.['pattern']"
+        >
+          Include uppercase, lowercase, number, and special character.
+        </div>
+
+      </div>
+
+
+
+      <!-- =========================
+           ROLE
+           ========================= -->
+
+      <div class="form-group">
+
+        <label>
+          Role
+        </label>
+
+
+        <select
+
+          name="role"
+
+          [(ngModel)]="role"
+
+          #roleField="ngModel"
+
+          required
+        >
+
+
+          <option value="">
+            Select Role
+          </option>
+
+
+          <option value="PROJECT_OWNER">
+            Project Owner
+          </option>
+
+
+          <option value="ASSIGNEE">
+            Assignee
+          </option>
+
+
+        </select>
+
+
+        <!-- ROLE VALIDATION -->
+
+        <div
+          class="error"
+          *ngIf="
+            roleField.touched &&
+            roleField.errors?.['required']
+          "
+        >
+
+          Role is required.
+
+        </div>
+
+      </div>
+
+
+
+      <!-- =========================
+           LOGIN BUTTON
+           ========================= -->
+
+      <button
+
+        type="submit"
+
+        [disabled]="loginForm.invalid"
+      >
+
+        Login
+
+      </button>
+
+      <div class="error server-error" *ngIf="authError">
+        {{ authError }}
+      </div>
+
+
+
+      <!-- =========================
+           SIGNUP
+           ========================= -->
+
+      <p class="signup-text">
+
+        Don't have an account?
+
+        <a routerLink="/signup">
+
+          Signup
+
+        </a>
+
+      </p>
+
+
+    </form>
+
+  </div>
+
+</div>

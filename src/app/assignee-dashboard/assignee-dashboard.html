@@ -1,0 +1,440 @@
+<div class="assignee-dashboard">
+
+  <!-- ==================================
+       LEFT SIDEBAR
+       ================================== -->
+
+  <aside class="sidebar">
+
+
+    <!-- PROFILE -->
+
+    <div class="profile-section">
+
+      <div class="profile-picture">
+        <img [src]="assignee.profileImage" [alt]="assignee.name" />
+      </div>
+
+
+      <h3>
+        {{ assignee.name }}
+      </h3>
+
+
+      <p class="email">
+        {{ assignee.email }}
+      </p>
+
+
+      <!-- ASSIGNED ISSUES COUNT -->
+
+      <div class="issue-count">
+
+        <strong>
+          {{ totalAssignedIssues }}
+        </strong>
+
+        <span>
+          Issues Assigned
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <!-- LOGOUT -->
+
+    <button
+      type="button"
+      class="logout-button"
+      (click)="logout()">
+
+      ↪ Logout
+
+    </button>
+
+  </aside>
+
+
+
+  <!-- ==================================
+       RIGHT SIDE
+       ================================== -->
+
+  <main class="main-content">
+
+
+    <!-- ==================================
+         TOP HEADER
+         ================================== -->
+
+    <header class="top-header">
+
+
+      <!-- SEARCH -->
+
+      <input
+        type="text"
+        class="search-box"
+        [(ngModel)]="searchText"
+        placeholder="Search issue by summary or description"
+      />
+
+
+      <!-- APPLICATION TITLE -->
+
+      <div class="application-name">
+
+        Issue Tracking System
+
+      </div>
+
+    </header>
+
+
+
+    <!-- ==================================
+         ISSUE BOARD
+         ================================== -->
+
+    <section class="board">
+
+
+      <!-- ==================================
+           TO DO
+           ================================== -->
+
+      <div class="issue-column todo">
+
+
+        <div class="column-header">
+
+          <span>
+            ▣ TO DO
+          </span>
+
+
+          <span class="count-badge red">
+
+            {{ getIssues('TO-DO').length }}
+
+          </span>
+
+        </div>
+
+
+        <!-- ISSUE CARD -->
+
+        <div
+          class="issue-card"
+          *ngFor="let issue of getIssues('TO-DO')"
+          (click)="viewIssue(issue.id)">
+
+
+          <div class="card-top">
+
+            <strong>
+              Id: {{ issue.id }}
+            </strong>
+
+
+            <span>
+              {{ issue.creationDate }}
+            </span>
+
+          </div>
+
+
+          <h3>
+            {{ issue.title }}
+          </h3>
+
+
+          <p>
+            {{ issue.description }}
+          </p>
+
+
+          <div class="card-bottom">
+
+
+            <span class="assignee-name">
+
+              <span class="mini-avatar">
+                <img [src]="issue.assigneeImage" alt="" />
+              </span>
+
+              {{ issue.assignee }}
+
+            </span>
+
+
+            <span
+              class="priority"
+              [ngClass]="issue.priority.toLowerCase()">
+
+              {{ issue.priority }}
+
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- ==================================
+           DEVELOPMENT
+           ================================== -->
+
+      <div class="issue-column development">
+
+
+        <div class="column-header">
+
+          <span>
+            ⚙ DEVELOPMENT
+          </span>
+
+
+          <span class="count-badge orange">
+
+            {{ getIssues('DEVELOPMENT').length }}
+
+          </span>
+
+        </div>
+
+
+        <div
+          class="issue-card"
+          *ngFor="let issue of getIssues('DEVELOPMENT')"
+          (click)="viewIssue(issue.id)">
+
+
+          <div class="card-top">
+
+            <strong>
+              Id: {{ issue.id }}
+            </strong>
+
+
+            <span>
+              {{ issue.creationDate }}
+            </span>
+
+          </div>
+
+
+          <h3>
+            {{ issue.title }}
+          </h3>
+
+
+          <p>
+            {{ issue.description }}
+          </p>
+
+
+          <div class="card-bottom">
+
+
+            <span class="assignee-name">
+
+              <span class="mini-avatar">
+                <img [src]="issue.assigneeImage" alt="" />
+              </span>
+
+              {{ issue.assignee }}
+
+            </span>
+
+
+            <span
+              class="priority"
+              [ngClass]="issue.priority.toLowerCase()">
+
+              {{ issue.priority }}
+
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- ==================================
+           TESTING
+           ================================== -->
+
+      <div class="issue-column testing">
+
+
+        <div class="column-header">
+
+          <span>
+            ⧖ TESTING
+          </span>
+
+
+          <span class="count-badge blue">
+
+            {{ getIssues('TESTING').length }}
+
+          </span>
+
+        </div>
+
+
+        <div
+          class="issue-card"
+          *ngFor="let issue of getIssues('TESTING')"
+          (click)="viewIssue(issue.id)">
+
+
+          <div class="card-top">
+
+            <strong>
+              Id: {{ issue.id }}
+            </strong>
+
+
+            <span>
+              {{ issue.creationDate }}
+            </span>
+
+          </div>
+
+
+          <h3>
+            {{ issue.title }}
+          </h3>
+
+
+          <p>
+            {{ issue.description }}
+          </p>
+
+
+          <div class="card-bottom">
+
+
+            <span class="assignee-name">
+
+              <span class="mini-avatar">
+                <img [src]="issue.assigneeImage" alt="" />
+              </span>
+
+              {{ issue.assignee }}
+
+            </span>
+
+
+            <span
+              class="priority"
+              [ngClass]="issue.priority.toLowerCase()">
+
+              {{ issue.priority }}
+
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- ==================================
+           COMPLETED
+           ================================== -->
+
+      <div class="issue-column completed">
+
+
+        <div class="column-header">
+
+          <span>
+            ✓ COMPLETED
+          </span>
+
+
+          <span class="count-badge green">
+
+            {{ getIssues('COMPLETED').length }}
+
+          </span>
+
+        </div>
+
+
+        <div
+          class="issue-card"
+          *ngFor="let issue of getIssues('COMPLETED')"
+          (click)="viewIssue(issue.id)">
+
+
+          <div class="card-top">
+
+            <strong>
+              Id: {{ issue.id }}
+            </strong>
+
+
+            <span>
+              {{ issue.creationDate }}
+            </span>
+
+          </div>
+
+
+          <h3>
+            {{ issue.title }}
+          </h3>
+
+
+          <p>
+            {{ issue.description }}
+          </p>
+
+
+          <div class="card-bottom">
+
+
+            <span class="assignee-name">
+
+              <span class="mini-avatar">
+                <img [src]="issue.assigneeImage" alt="" />
+              </span>
+
+              {{ issue.assignee }}
+
+            </span>
+
+
+            <span
+              class="priority"
+              [ngClass]="issue.priority.toLowerCase()">
+
+              {{ issue.priority }}
+
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>

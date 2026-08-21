@@ -1,0 +1,456 @@
+<div class="page-container">
+
+
+  <!-- =================================
+       LEFT SIDEBAR
+       ================================= -->
+
+  <aside class="sidebar">
+
+
+    <!-- PROFILE -->
+
+    <div class="profile-section">
+
+      <div class="profile-image">
+        👨🏻‍💼
+      </div>
+
+      <h3>
+        {{ owner.name }}
+      </h3>
+
+      <p class="email">
+        {{ owner.email }}
+      </p>
+
+
+      <div class="statistics">
+
+        <div class="stat">
+
+          <strong>
+            {{ owner.projectsCreated }}
+          </strong>
+
+          <span>
+            Projects
+            <br>
+            Created
+          </span>
+
+        </div>
+
+
+        <div class="stat">
+
+          <strong>
+            {{ owner.issuesCreated }}
+          </strong>
+
+          <span>
+            Issues
+            <br>
+            Created
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- MENU -->
+
+    <nav class="navigation">
+
+      <button
+        type="button"
+        class="nav-item"
+        (click)="goToDashboard()">
+
+        <span>
+          🏠
+        </span>
+
+        Project Dashboard
+
+      </button>
+
+
+      <button
+        type="button"
+        class="nav-item active">
+
+        <span>
+          ▣
+        </span>
+
+        Create Project
+
+      </button>
+
+
+      <button
+        type="button"
+        class="nav-item"
+        (click)="createIssue()">
+
+        <span>
+          ✚
+        </span>
+
+        Create Issue
+
+      </button>
+
+    </nav>
+
+
+
+    <!-- LOGOUT -->
+
+    <button
+      type="button"
+      class="logout-button"
+      (click)="logout()">
+
+      ↪ Logout
+
+    </button>
+
+  </aside>
+
+
+
+  <!-- =================================
+       RIGHT SIDE
+       ================================= -->
+
+  <main class="main-content">
+
+
+    <!-- HEADER -->
+
+    <header class="top-header">
+
+      <div class="header-space">
+      </div>
+
+      <div class="application-title">
+        Issue Tracking System
+      </div>
+
+    </header>
+
+
+
+    <!-- =================================
+         CREATE PROJECT FORM
+         ================================= -->
+
+    <section class="form-section">
+
+      <h2>
+        Create Project
+      </h2>
+
+
+      <form
+        [formGroup]="projectForm"
+        (ngSubmit)="createProject()"
+        novalidate
+      >
+
+
+        <!-- =============================
+             FIRST ROW
+             ============================= -->
+
+        <div class="form-row">
+
+
+          <!-- PROJECT NAME -->
+
+          <div class="form-group">
+
+            <label>
+              Project Name
+              <span class="required">*</span>
+            </label>
+
+
+            <input
+              type="text"
+              formControlName="projectName"
+              placeholder="Enter project name"
+              maxlength="150"
+            />
+
+
+            <!-- REQUIRED -->
+
+            <div
+              class="error"
+              *ngIf="
+                projectName?.touched &&
+                projectName?.errors?.['required']
+              "
+            >
+
+              Project Name is required.
+
+            </div>
+
+
+            <!-- MAX LENGTH -->
+
+            <div
+              class="error"
+              *ngIf="
+                projectName?.touched &&
+                projectName?.errors?.['maxlength']
+              "
+            >
+
+              Project Name cannot exceed
+              150 characters.
+
+            </div>
+
+
+            <!-- SPECIAL CHARACTER -->
+
+            <div
+              class="error"
+              *ngIf="
+                projectName?.touched &&
+                projectName?.errors?.['pattern']
+              "
+            >
+
+              Project Name contains
+              invalid special characters.
+
+            </div>
+
+          </div>
+
+
+
+          <!-- PROJECT OWNER -->
+
+          <div class="form-group">
+
+            <label>
+              Project Owner
+              <span class="required">*</span>
+            </label>
+
+
+            <select
+              formControlName="projectOwner"
+            >
+
+              <option value="">
+                Select Project Owner
+              </option>
+
+
+              <option
+                *ngFor="
+                  let owner of projectOwners
+                "
+                [value]="owner.id"
+              >
+
+                {{ owner.name }}
+
+              </option>
+
+            </select>
+
+
+            <div
+              class="error"
+              *ngIf="
+                projectOwner?.touched &&
+                projectOwner?.errors?.['required']
+              "
+            >
+
+              Project Owner is required.
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- =============================
+             SECOND ROW
+             ============================= -->
+
+        <div class="form-row">
+
+
+          <!-- START DATE -->
+
+          <div class="form-group">
+
+            <label>
+              Project Start Date
+              <span class="required">*</span>
+            </label>
+
+
+            <input
+              type="date"
+              formControlName="startDate"
+            />
+
+
+            <div
+              class="error"
+              *ngIf="
+                startDate?.touched &&
+                startDate?.errors?.['required']
+              "
+            >
+
+              Project Start Date is required.
+
+            </div>
+
+          </div>
+
+
+
+          <!-- END DATE -->
+
+          <div class="form-group">
+
+            <label>
+              Project End Date
+              <span class="required">*</span>
+            </label>
+
+
+            <input
+              type="date"
+              formControlName="endDate"
+            />
+
+
+            <div
+              class="error"
+              *ngIf="
+                endDate?.touched &&
+                endDate?.errors?.['required']
+              "
+            >
+
+              Project End Date is required.
+
+            </div>
+
+
+            <div
+              class="error"
+              *ngIf="
+                endDate?.touched &&
+                projectForm.errors?.[
+                  'endDateBeforeStartDate'
+                ]
+              "
+            >
+
+              End Date cannot be earlier
+              than Start Date.
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- =============================
+             SUCCESS / FAILURE MESSAGES
+             ============================= -->
+
+        <div
+          class="success-message"
+          *ngIf="successMessage"
+        >
+
+          {{ successMessage }}
+
+        </div>
+
+
+        <div
+          class="server-error"
+          *ngIf="serverError"
+        >
+
+          {{ serverError }}
+
+        </div>
+
+
+
+        <!-- =============================
+             BUTTONS
+             ============================= -->
+
+        <div class="button-section">
+
+
+          <button
+            type="submit"
+            class="create-button"
+            [disabled]="
+              projectForm.invalid ||
+              isSubmitting
+            "
+          >
+
+            <span *ngIf="!isSubmitting">
+              Create
+            </span>
+
+            <span *ngIf="isSubmitting">
+              Creating...
+            </span>
+
+          </button>
+
+
+
+          <button
+            type="button"
+            class="reset-button"
+            (click)="resetForm()"
+            [disabled]="isSubmitting"
+          >
+
+            Reset
+
+          </button>
+
+        </div>
+
+
+      </form>
+
+    </section>
+
+  </main>
+
+</div>

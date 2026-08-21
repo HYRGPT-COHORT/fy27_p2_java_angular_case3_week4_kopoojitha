@@ -1,0 +1,177 @@
+<div class="page">
+
+  <aside class="sidebar">
+
+    <div class="profile">
+
+      <div class="avatar">
+        👨🏻‍💼
+      </div>
+
+      <h3>{{ owner.name }}</h3>
+
+      <p>{{ owner.email }}</p>
+
+      <div class="stats">
+
+        <div>
+          <b>{{ owner.projectsCreated }}</b>
+          <small>Projects<br>Created</small>
+        </div>
+
+        <div>
+          <b>{{ owner.issuesCreated }}</b>
+          <small>Issues<br>Created</small>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <button
+      (click)="dashboard()">
+      🏠 Project Dashboard
+    </button>
+
+    <button
+      (click)="createProject()">
+      ▣ Create Project
+    </button>
+
+    <button
+      (click)="createIssue()">
+      ✚ Create Issue
+    </button>
+
+
+    <button
+      class="logout"
+      (click)="logout()">
+      ↪ Logout
+    </button>
+
+  </aside>
+
+
+  <main class="content">
+
+    <div class="header">
+
+      <span>
+        Issue Details
+      </span>
+
+      <strong>
+        Deloitte Engineering
+      </strong>
+
+    </div>
+
+
+    <section class="details">
+
+      <div class="breadcrumb">
+        Dashboard / Issue Details
+      </div>
+
+
+      <h1>
+        {{ issue.summary }}
+      </h1>
+
+
+      <div class="description-title">
+        Description
+      </div>
+
+      <p class="description">
+        {{ issue.description }}
+      </p>
+
+
+      <button
+        class="edit-button"
+        (click)="editIssue()">
+
+        Edit Issue
+
+      </button>
+
+
+      <h3>
+        Details
+      </h3>
+
+
+      <div class="details-grid">
+
+        <div>
+
+          <p>
+            <strong>Type:</strong>
+            {{ issue.type }}
+          </p>
+
+          <p>
+            <strong>Tags:</strong>
+
+            <span class="tag">
+              {{ issue.tags }}
+            </span>
+          </p>
+
+          <p>
+            <strong>Story Points:</strong>
+            {{ issue.storyPoint }}
+          </p>
+
+        </div>
+
+
+        <div>
+
+          <p>
+            <strong>Status:</strong>
+            {{ issue.status }}
+          </p>
+
+          <p>
+            <strong>Sprint:</strong>
+            {{ issue.sprint }}
+          </p>
+
+          <p>
+            <strong>Priority:</strong>
+            {{ issue.priority }}
+          </p>
+
+        </div>
+
+
+        <div>
+
+          <p>
+            <strong>Assignee:</strong>
+            {{ issue.assignee }}
+          </p>
+
+          <p>
+            <strong>Created On:</strong>
+            {{ issue.createdOn }}
+          </p>
+
+          <p>
+            <strong>Last Updated:</strong>
+            {{ issue.lastUpdated }}
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
